@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DhChat.Client.MainPage"
+             Title="Diffie-Hellman Chat">
+
+    <Grid ColumnDefinitions="2*,*" Padding="10" ColumnSpacing="12">
+
+        <!-- Chat -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" RowSpacing="8">
+            <HorizontalStackLayout Spacing="8">
+                <Entry Text="{Binding ServerUrl}" WidthRequest="260" />
+                <Entry Text="{Binding UserName}" Placeholder="Name" WidthRequest="120" />
+                <Button Text="Connect" Command="{Binding ConnectCommand}" />
+            </HorizontalStackLayout>
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Messages}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}" LineBreakMode="CharacterWrap" Padding="2" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Text="{Binding MessageText}" Placeholder="Message..."
+                       ReturnCommand="{Binding SendCommand}" />
+                <Button Grid.Column="1" Text="Send" Command="{Binding SendCommand}" />
+            </Grid>
+        </Grid>
+
+        <!-- Debug panel -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="My parameters" FontAttributes="Bold" FontSize="16" />
+                <Label Text="{Binding MyInfo}" LineBreakMode="CharacterWrap" />
+
+                <Label Text="Peers / shared keys" FontAttributes="Bold" FontSize="16" Margin="0,12,0,0" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Peers}" Spacing="6">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="8" StrokeThickness="1">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                    <Label Text="{Binding PublicKey, StringFormat='Y = {0}'}" LineBreakMode="CharacterWrap" />
+                                    <Label Text="{Binding SharedSecret, StringFormat='K = {0}'}" LineBreakMode="CharacterWrap" />
+                                    <Label Text="{Binding AesKey, StringFormat='AES = {0}'}" LineBreakMode="CharacterWrap" FontSize="11" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
